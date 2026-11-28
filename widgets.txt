@@ -1,0 +1,8 @@
+w01 blue
+w02 blue
+w03 red
+w04 blue
+w05 green
+w06 blue
+w07 blue
+w08 yellow
