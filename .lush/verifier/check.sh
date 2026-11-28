@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
-# The project's check: result.txt must match an independent recount of widgets.txt.
+# The project's check. It runs apart from the work and sees only a copy of out/, at $LUSH_JUDGED (or ../../out locally):
+# out/result.txt must match an independent recount of out/widgets.txt.
 set -euo pipefail
-root="$(cd "$(dirname "$0")/../.." && pwd)"
-want="blue=$(awk '$2=="blue"' "$root/widgets.txt" | wc -l | tr -d ' ') total=$(wc -l < "$root/widgets.txt" | tr -d ' ')"
-got="$(cat "$root/result.txt" 2>/dev/null || true)"
+judged="${LUSH_JUDGED:-$(cd "$(dirname "$0")/../.." && pwd)/out}"
+want="blue=$(awk '$2=="blue"' "$judged/widgets.txt" | wc -l | tr -d ' ') total=$(wc -l < "$judged/widgets.txt" | tr -d ' ')"
+got="$(cat "$judged/result.txt" 2>/dev/null || true)"
 [[ "$got" == "$want" ]] && echo "ok: $got" || { echo "mismatch: got '$got', want '$want'"; exit 1; }
